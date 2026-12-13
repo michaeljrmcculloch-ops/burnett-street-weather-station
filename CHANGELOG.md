@@ -5,6 +5,15 @@ Versions follow the project roadmap, each named after a Beaufort-style
 weather description.
 
 ## [Unreleased]
+### Added
+- Rainfall Ledger card (`custom:burnett-vintage-rainfall-ledger`): a ledger
+  of monthly rainfall, one row per month and one column per year, with the
+  long-term average, wet/dry month tinting, the current year picked out and
+  the month in progress filled in live. Responsive on narrow screens, both
+  themes. Preview in `examples/demo-rainfall-ledger.html`.
+- `archive/`: `rain_archive.py`, an example CSV and the YAML for a
+  `command_line` archive sensor plus a month-end automation that saves each
+  month's rainfall automatically. See `docs/rainfall-ledger.md`.
 
 ## [0.5.0] "Station Keeper" — Complete
 ### Added

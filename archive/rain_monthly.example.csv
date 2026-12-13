@@ -1,0 +1,5 @@
+# Monthly rainfall archive, mm. Copy to /config/rain_monthly.csv and add your own history.
+# One row per month: year,month,mm. New months are added automatically at month end.
+year,month,mm
+2025,1,82
+2025,2,34
