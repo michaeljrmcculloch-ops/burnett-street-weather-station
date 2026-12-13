@@ -55,6 +55,12 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the full roadmap.
 - Driven by `input_number`/`input_datetime` helpers and automations
   rather than a live sensor — see [`docs/records.md`](docs/records.md)
 
+**Rainfall Ledger**
+- A ledger of monthly rainfall by year with the long-term average, wet and
+  dry months tinted, and the month in progress filled in live
+- Reads a monthly archive file via a `command_line` sensor — see
+  [`docs/rainfall-ledger.md`](docs/rainfall-ledger.md)
+
 **All gauges**
 - Tap the dial to open Home Assistant's built-in history graph
 - Configurable plaque (station name), independent of the project name
@@ -75,6 +81,7 @@ src/           The custom card source code
 dist/          Bundled resource file (what HACS actually installs)
 helpers/       input_number/input_datetime helper definitions
 automations/   Automation YAML for cards that need it (e.g. Records)
+archive/       Rainfall archive script and YAML for the Rainfall Ledger card
 assets/        Images, icons, screenshots
 themes/        Theme definitions (classic_oak, observatory, ...)
 examples/      Ready-to-use Home Assistant dashboard configs

@@ -1,0 +1,52 @@
+# Rain archive — sensor, shell command and month-end automation.
+# Needs rain_archive.py and rain_monthly.csv in /config (see docs/rainfall-ledger.md).
+
+# --- configuration.yaml ---
+command_line:
+  - sensor:
+      name: "Rain Archive"
+      unique_id: rain_archive
+      command: "python3 /config/rain_archive.py json"
+      scan_interval: 3600
+      unit_of_measurement: "mm"
+      icon: mdi:book-open-page-variant
+      value_template: "{{ value_json.average_year }}"
+      json_attributes:
+        - monthly
+        - yearly_totals
+        - monthly_average
+        - years_in_average
+        - updated
+
+shell_command:
+  rain_archive_add: 'python3 /config/rain_archive.py add {{ year }} {{ month }} {{ mm }}'
+
+# Also needed: a monthly rain total that resets on the 1st, e.g.
+#   utility_meter:
+#     rain_monthly:
+#       name: "Rain This Month"
+#       source: sensor.<your daily rain sensor>
+#       cycle: monthly
+
+# --- automations.yaml ---
+# Last day of each month at 23:58: save this month's rain to the archive.
+- id: burnett_rain_save_month
+  alias: "Rain Archive - Save Month"
+  triggers:
+    - trigger: time
+      at: "23:58:00"
+  conditions:
+    - condition: template
+      value_template: "{{ (now() + timedelta(days=1)).day == 1 }}"
+    - condition: template
+      value_template: "{{ is_number(states('sensor.rain_this_month')) }}"
+  actions:
+    - action: shell_command.rain_archive_add
+      data:
+        year: "{{ now().year }}"
+        month: "{{ now().month }}"
+        mm: "{{ states('sensor.rain_this_month') | float(0) | round(1) }}"
+    - action: homeassistant.update_entity
+      target:
+        entity_id: sensor.rain_archive
+  mode: single

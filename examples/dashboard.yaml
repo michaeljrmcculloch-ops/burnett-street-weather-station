@@ -85,3 +85,14 @@ views:
         temp_unit: °C
         wind_unit: km/h
         rain_unit: mm
+      - type: custom:burnett-vintage-rainfall-ledger
+        # Requires the archive sensor — see docs/rainfall-ledger.md
+        archive_entity: sensor.rain_archive
+        month_entity: sensor.rain_this_month
+        year_entity: sensor.rain_year_to_date
+        name: Burnett Street
+        subtitle: Weather Station
+        established: "2026"
+        theme: classic_oak
+        years_shown: 5
+        footnote: "Rain data before July 2026 obtained from West Crichie Farm."
